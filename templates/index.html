@@ -1,0 +1,409 @@
+{% extends 'base.html' %}
+
+{% block title %}Real Estate Price Tracker{% endblock %}
+
+{% block content %}
+
+<style>
+/* ================= DARK THEME VARIABLES ================= */
+:root {
+  --bg-dark: #0b0f19;
+  --bg-card: #151c35;
+  --accent: #4f8cff;
+  --text-main: #eaeaf0;
+  --text-muted: #a0a3bd;
+  --footer-bg: #050914;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ================= HERO SECTION (FIXED) ================= */
+.hero {
+  min-height: 90vh;
+  /* Added a fallback color just in case image fails */
+  background: #000 url("https://i.pinimg.com/1200x/d8/28/58/d82858014601d17055d7d55498e49312.jpg") center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  position: relative;
+  /* Fix: prevent horizontal scroll if needed */
+  overflow: hidden; 
+}
+
+/* The Dark Overlay */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    rgba(5, 10, 30, 0.75),
+    rgba(5, 10, 30, 0.90)
+  );
+  /* Fix: Ensure overlay is below the text */
+  z-index: 1;
+}
+
+/* The Text Content */
+.hero-content {
+  position: relative;
+  max-width: 720px;
+  margin-left: 8%; /* Increased margin slightly for better layout */
+  /* Fix: Ensure text is above the overlay */
+  z-index: 2; 
+}
+
+.hero-content h1 {
+  font-size: 64px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 20px;
+  line-height: 1.1;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.3); /* Added shadow for readability */
+}
+
+.hero-content p {
+  font-size: 20px;
+  color: #dbe0ff;
+  margin-bottom: 35px;
+  line-height: 1.6;
+}
+
+/* ================= BUTTONS ================= */
+.btn-accent {
+  background: var(--accent);
+  color: white;
+  padding: 14px 36px;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+  border: none;
+}
+
+.btn-accent:hover {
+  background: #376fe3;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(79, 140, 255, 0.3);
+}
+
+.btn-outline-light {
+    border-radius: 50px;
+}
+
+/* ================= SECTIONS & CARDS ================= */
+.section {
+  padding: 100px 0;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 60px;
+  color: white;
+}
+
+.dark-card {
+  background: var(--bg-card);
+  padding: 30px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.05);
+  transition: 0.3s;
+  height: 100%; /* Ensures equal height in grid */
+}
+
+.dark-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(79, 140, 255, 0.3);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+/* Property Images */
+.property-card {
+  padding: 15px; /* Tighter padding for property cards */
+}
+.property-card img {
+  border-radius: 15px;
+  height: 240px;
+  object-fit: cover;
+  width: 100%;
+  margin-bottom: 15px;
+}
+.property-card h5 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+  color: #fff;
+}
+.property-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Stats */
+.stat-box {
+  padding: 20px;
+}
+.stat-box h3 {
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.stat-box p {
+  color: var(--text-muted);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.9rem;
+}
+
+/* CTA Box */
+.cta-section {
+    padding-bottom: 100px;
+}
+.cta-box {
+  background: linear-gradient(135deg, #162447, #0b1221);
+  border-radius: 30px;
+  padding: 80px 40px;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.05);
+  position: relative;
+  overflow: hidden;
+}
+/* Subtle glow effect for CTA */
+.cta-box::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(79,140,255,0.1) 0%, rgba(0,0,0,0) 70%);
+    pointer-events: none;
+}
+
+/* ================= FOOTER (ADDED) ================= */
+footer {
+  background: var(--footer-bg);
+  padding: 80px 0 30px 0;
+  margin-top: auto;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.footer-brand h4 {
+  color: #fff;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.footer-desc {
+  color: var(--text-muted);
+  line-height: 1.6;
+  max-width: 300px;
+}
+
+.footer-heading {
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-links li {
+  margin-bottom: 12px;
+}
+
+.footer-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+  padding-left: 5px;
+}
+
+.contact-info p {
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.copyright {
+  text-align: center;
+  margin-top: 60px;
+  padding-top: 30px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  color: rgba(255,255,255,0.3);
+  font-size: 0.9rem;
+}
+</style>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Real Estate<br>Price Tracker</h1>
+    <p>
+      AI-powered property valuation platform delivering accurate price forecasts,
+      market trends, and investment intelligence in real time.
+    </p>
+    <a href="{{ url_for('predict') }}" class="btn btn-accent">Track Property Prices</a>
+  </div>
+</section>
+
+<section class="section container">
+  <div class="dark-card text-center" style="max-width: 800px; margin: 0 auto;">
+    <h2 style="color:white; font-weight:700;">Smarter Decisions in Property Markets</h2>
+    <p class="mt-3" style="color:var(--text-muted); font-size: 1.1rem;">
+      Real Estate Price Tracker leverages machine learning, historical transaction data,
+      and urban growth indicators to estimate fair market values.
+      Designed for buyers, investors, and analysts who demand precision.
+    </p>
+  </div>
+</section>
+
+<section class="section container">
+  <h2 class="section-title">Trending Properties</h2>
+
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="dark-card property-card">
+        <img src="https://i.pinimg.com/1200x/81/06/6e/81066e8b889f5449ccb02a1ec11ccc77.jpg" alt="Property">
+        <h5>Skyline Residences</h5>
+        <p>₹1.25 Cr · 3BHK · 2100 sqft</p>
+        <a href="#" class="btn btn-outline-light w-100 mt-2">Analyze Price</a>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="dark-card property-card">
+        <img src="https://i.pinimg.com/1200x/e7/f5/ea/e7f5eaec679c9f40ab0f729e9d769a99.jpg" alt="Property">
+        <h5>Lakefront Villas</h5>
+        <p>₹3.1 Cr · 4BHK · 3800 sqft</p>
+        <a href="#" class="btn btn-outline-light w-100 mt-2">Analyze Price</a>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="dark-card property-card">
+        <img src="https://i.pinimg.com/736x/3a/bc/21/3abc21262d218f9854ce368556fae632.jpg" alt="Property">
+        <h5>Urban Heights</h5>
+        <p>₹92 L · 2BHK · 1550 sqft</p>
+        <a href="#" class="btn btn-outline-light w-100 mt-2">Analyze Price</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section container">
+  <h2 class="section-title">How Price Prediction Works</h2>
+
+  <div class="row g-4 text-center">
+    <div class="col-md-4">
+      <div class="dark-card">
+        <h4 style="color:white; margin-bottom:15px;">Market Data Intake</h4>
+        <p style="color:var(--text-muted)">Sales history, demand patterns, infrastructure growth & locality scores.</p>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="dark-card">
+        <h4 style="color:white; margin-bottom:15px;">AI Price Modeling</h4>
+        <p style="color:var(--text-muted)">Regression & ML models compute fair value ranges instantly.</p>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="dark-card">
+        <h4 style="color:white; margin-bottom:15px;">Investor Insights</h4>
+        <p style="color:var(--text-muted)">Growth forecasts, risk bands & ROI estimates.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section container">
+  <div class="row text-center">
+    <div class="col-md-3 stat-box">
+      <h3>2,000+</h3>
+      <p>Properties Tracked</p>
+    </div>
+    <div class="col-md-3 stat-box">
+      <h3>92%</h3>
+      <p>Prediction Accuracy</p>
+    </div>
+    <div class="col-md-3 stat-box">
+      <h3>20%</h3>
+      <p>Avg ROI Improvement</p>
+    </div>
+    <div class="col-md-3 stat-box">
+      <h3>15 Cities</h3>
+      <p>Market Coverage</p>
+    </div>
+  </div>
+</section>
+
+<section class="section container cta-section">
+  <div class="cta-box">
+    <h2 style="color:white; font-weight:700;">Track the True Value of Any Property</h2>
+    <p class="text-muted mt-3" style="font-size:1.1rem;">
+      Eliminate guesswork. Let data and AI guide your real estate decisions.
+    </p>
+    <a href="{{ url_for('predict') }}" class="btn btn-accent mt-4">Start Price Tracking</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-5 mb-4">
+        <div class="footer-brand">
+          <h4>Real Estate Price Tracker</h4>
+          <p class="footer-desc">
+            A data-driven platform providing accurate property valuations, 
+            market trends, and investment insights using AI and analytics.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-6 mb-4">
+        <h5 class="footer-heading">Platform</h5>
+        <ul class="footer-links">
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Dashboard</a></li>
+          <li><a href="{{ url_for('predict') }}">Price Prediction</a></li>
+          <li><a href="#">About</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-4 col-6 mb-4">
+        <h5 class="footer-heading">Contact</h5>
+        <div class="contact-info">
+          <p><i class="fas fa-map-marker-alt"></i> India</p>
+          <p><i class="fas fa-envelope"></i> support@realestatetracker.ai</p>
+          <p><i class="fas fa-chart-line"></i> Data Powered Insights</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="copyright">
+      &copy; 2025 Real Estate Price Tracker · All Rights Reserved
+    </div>
+  </div>
+</footer>
+
+{% endblock %}

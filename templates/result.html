@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+
+{% block title %}Estimated Property Price{% endblock %}
+
+{% block content %}
+
+<section class="container d-flex justify-content-center">
+  <div class="result-card">
+
+    <div class="icon-wrap">
+      <i class="fa-solid fa-chart-line"></i>
+    </div>
+
+    <h2 class="result-title">Property Valuation Result</h2>
+
+    <p class="result-sub">
+      Based on current market trends and AI-driven analysis,
+      here is the estimated value of your property.
+    </p>
+
+    <div class="property-meta">
+      <div><i class="fa-solid fa-ruler-combined"></i> {{ size }} sqft</div>
+      <div><i class="fa-solid fa-bed"></i> {{ bedrooms }} Bedrooms</div>
+      <div><i class="fa-solid fa-location-dot"></i> {{ location }}</div>
+    </div>
+
+    <div class="price-box">
+      <span class="currency">₹</span>
+      <span class="price">{{ price | int }}</span>
+      <span class="unit">Lakhs</span>
+    </div>
+
+    <div class="action-buttons">
+      <a href="{{ url_for('predict') }}" class="btn btn-primary btn-lg">
+        Predict Another
+      </a>
+      <a href="{{ url_for('home') }}" class="btn btn-outline-light btn-lg">
+        Back to Home
+      </a>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}
+
+
+{% block extra_css %}
+<style>
+.result-card{
+  max-width:720px;
+  margin:90px auto 40px;
+  padding:55px 45px;
+  background:linear-gradient(
+    145deg,
+    rgba(255,255,255,0.08),
+    rgba(255,255,255,0.02)
+  );
+  border-radius:26px;
+  text-align:center;
+  box-shadow:0 30px 80px rgba(0,0,0,.55);
+  backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.08);
+}
+
+.icon-wrap{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  margin:0 auto 18px;
+  background:rgba(79,140,255,.15);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#4f8cff;
+  font-size:30px;
+}
+
+.result-title{
+  font-size:34px;
+  margin-bottom:10px;
+}
+
+.result-sub{
+  font-size:16px;
+  color:rgba(255,255,255,.7);
+  margin-bottom:28px;
+}
+
+.property-meta{
+  display:flex;
+  justify-content:center;
+  gap:28px;
+  flex-wrap:wrap;
+  font-size:15px;
+  color:rgba(255,255,255,.85);
+  margin-bottom:32px;
+}
+
+.property-meta i{
+  margin-right:6px;
+  color:#4f8cff;
+}
+
+.price-box{
+  margin:30px 0 40px;
+}
+
+.currency{
+  font-size:26px;
+  vertical-align:top;
+  opacity:.8;
+}
+
+.price{
+  font-size:54px;
+  font-weight:700;
+  color:#4f8cff;
+  margin:0 6px;
+}
+
+.unit{
+  font-size:18px;
+  opacity:.75;
+}
+
+.action-buttons{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.action-buttons .btn{
+  padding:14px 34px;
+  border-radius:50px;
+  font-weight:600;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+/* ---------- COLOR THEME ---------- */
+:root{
+  --primary:#0F1A2C;
+  --accent:#D5B98A;
+  --light:#f9f9f9;
+  --muted:#666;
+}
+
+/* ---------- GLOBAL ---------- */
+.about-page{
+  font-family:'Poppins',sans-serif;
+  color:var(--primary);
+  background:var(--light);
+}
+
+.section{
+  padding:70px 6%;
+}
+
+.section h2{
+  font-family:'Playfair Display',serif;
+  font-size:36px;
+  margin-bottom:16px;
+}
+
+.section p{
+  font-size:16px;
+  color:var(--muted);
+  line-height:1.7;
+}
+
+/* ---------- HERO ---------- */
+.about-hero{
+  height:75vh;
+  background:url("https://i.pinimg.com/1200x/4a/5a/fd/4a5afd5ff2c8e217656a0c6e234d5421.jpg")
+             center/cover no-repeat;
+  display:flex;
+  align-items:center;
+}
+
+.hero-box{
+  max-width:650px;
+  background:rgba(255,255,255,0.88);
+  padding:40px;
+  border-radius:16px;
+}
+
+.hero-box h1{
+  font-family:'Playfair Display',serif;
+  font-size:48px;
+  margin-bottom:12px;
+}
+
+.hero-box p{
+  font-size:17px;
+}
+
+/* ---------- SPLIT SECTIONS ---------- */
+.split{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  align-items:center;
+}
+
+.split img{
+  width:100%;
+  border-radius:16px;
+  box-shadow:0 12px 30px rgba(0,0,0,0.12);
+}
+
+/* ---------- FEATURES ---------- */
+.features{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:30px;
+  margin-top:40px;
+}
+
+.feature-card{
+  background:white;
+  padding:30px;
+  border-radius:16px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.feature-card h4{
+  margin-bottom:10px;
+}
+
+/* ---------- TEAM ---------- */
+.team-box{
+  max-width:1000px;
+  margin:auto;
+  text-align:center;
+}
+
+.team-box img{
+  max-width:420px;
+  width:100%;
+  border-radius:20px;
+  box-shadow:0 12px 30px rgba(0,0,0,0.15);
+  margin-top:30px;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:900px){
+  .split{grid-template-columns:1fr}
+  .features{grid-template-columns:1fr}
+  .hero-box h1{font-size:36px}
+}
+</style>
+
+<div class="about-page">
+
+  <!-- HERO -->
+  <section class="about-hero">
+    <div class="hero-box">
+      <h1>About Real Estate Price Tracker</h1>
+      <p>
+        Real Estate Price Tracker is an intelligent real estate price tracking platform that
+        helps buyers, investors, and homeowners understand true property value
+        using data, analytics, and AI-powered prediction models.
+      </p>
+    </div>
+  </section>
+
+  <!-- DATA ANALYTICS -->
+  <section class="section">
+    <div class="split">
+      <div>
+        <h2>Data-Driven Property Insights</h2>
+        <p>
+          We analyze historical transactions, location trends, demand patterns,
+          and market behavior to generate reliable property price insights.
+          Every estimate is backed by real data — not guesswork.
+        </p>
+      </div>
+      <div>
+        <img src="https://i.pinimg.com/1200x/4a/0e/fe/4a0efeb82aad335802bc4653508d6221.jpg"
+             alt="Real estate data analytics">
+      </div>
+    </div>
+  </section>
+
+  <!-- AI PREDICTION -->
+  <section class="section" style="background:#ffffff">
+    <div class="split">
+      <div>
+        <img src="https://i.pinimg.com/736x/fc/41/2a/fc412a584219465dd4c8c50368950954.jpg"
+             alt="AI price prediction">
+      </div>
+      <div>
+        <h2>AI-Powered Price Prediction</h2>
+        <p>
+          Our machine learning models evaluate multiple factors such as area,
+          size, amenities, and past market trends to predict accurate house prices.
+          This allows users to make confident buying and selling decisions.
+        </p>
+      </div>
+    </div>
+
+    <div class="features">
+      <div class="feature-card">
+        <h4>Accurate Estimates</h4>
+        <p>Predictions trained on real housing datasets and local market trends.</p>
+      </div>
+      <div class="feature-card">
+        <h4>Location Intelligence</h4>
+        <p>Price behavior analyzed at neighborhood and city level.</p>
+      </div>
+      <div class="feature-card">
+        <h4>User Friendly</h4>
+        <p>Simple inputs, clear outputs — no technical knowledge required.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="section">
+    <div class="team-box">
+      <h2>Our Team & Vision</h2>
+      <p>
+        Real Estate Price Tracker is built by a team of developers, data analysts, and
+        real-estate enthusiasts who believe transparency and technology
+        should empower property decisions.
+      </p>
+      <img src="https://i.pinimg.com/736x/6c/14/19/6c1419e0b53602c021afc682c9fda6b6.jpg"
+           alt="Real estate team">
+    </div>
+  </section>
+
+</div>
+
+{% endblock %}

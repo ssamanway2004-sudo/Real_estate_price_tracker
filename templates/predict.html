@@ -1,0 +1,178 @@
+{% extends 'base.html' %}
+
+{% block title %}Price Prediction | Real Estate Tracker{% endblock %}
+
+{% block content %}
+
+<style>
+/* ================= PAGE-SPECIFIC DARK STYLES ================= */
+.predict-hero,
+.carousel,
+.carousel-inner,
+.carousel-item{
+  height:75vh;
+}
+
+.carousel-item{
+  background-size:cover;
+  background-position:center;
+}
+
+.carousel-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    120deg,
+    rgba(5,10,30,0.55),
+    rgba(5,10,30,0.85)
+  );
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.hero-content{
+  text-align:center;
+  max-width:720px;
+  color:#ffffff;
+}
+
+.hero-content h1{
+  font-size:48px;
+  font-weight:800;
+}
+
+.hero-content p{
+  color:#cfd3ff;
+  font-size:18px;
+}
+
+/* FORM */
+.predict-form{
+  max-width:680px;
+  margin:-120px auto 120px;
+  background:#151c35;
+  padding:45px;
+  border-radius:22px;
+  box-shadow:0 25px 60px rgba(0,0,0,.6);
+}
+
+.predict-form h2{
+  color:#ffffff;
+}
+
+.predict-form .form-control{
+  background:#0e1424;
+  border:none;
+  color:white;
+  padding:14px;
+  border-radius:14px;
+  margin-bottom:18px;
+}
+
+.predict-form .form-control:focus{
+  box-shadow:0 0 0 2px rgba(79,140,255,.35);
+}
+
+.btn-gold{
+  background:#4f8cff;
+  color:white;
+  font-weight:600;
+  border-radius:40px;
+  padding:14px;
+  width:100%;
+}
+
+.btn-gold:hover{
+  background:#376fe3;
+}
+
+/* RESULT */
+.result-box{
+  margin-top:25px;
+  padding:25px;
+  background:#0e1424;
+  border-radius:14px;
+  text-align:center;
+  font-size:20px;
+  font-weight:600;
+  color:#aab0ff;
+}
+</style>
+
+<!-- HERO CAROUSEL -->
+<div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="3500">
+
+  <div class="carousel-inner">
+
+    <div class="carousel-item active"
+      style="background-image:url('https://i.pinimg.com/736x/07/45/ef/0745ef888ef1f033dbf9a4ba7bfc0fc0.jpg')">
+      <div class="carousel-overlay">
+        <div class="hero-content">
+          <h1>AI-Powered Property Valuation</h1>
+          <p>Instant price intelligence built on real market data.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="carousel-item"
+      style="background-image:url('https://i.pinimg.com/736x/24/f9/00/24f9003af02fab86bc38f420131ee37b.jpg')">
+      <div class="carousel-overlay">
+        <div class="hero-content">
+          <h1>Know the Value Before You Invest</h1>
+          <p>Predict property prices with confidence.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="carousel-item"
+      style="background-image:url('https://i.pinimg.com/736x/88/8a/69/888a69f46fd5e2e7a37aade95606f34e.jpg')">
+      <div class="carousel-overlay">
+        <div class="hero-content">
+          <h1>Data-Driven Real Estate Decisions</h1>
+          <p>AI insights for smarter buying and selling.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+<!-- PREDICTION FORM -->
+<section>
+  <div class="predict-form">
+    <h2 class="text-center mb-4">Estimate Property Price</h2>
+
+    <form method="POST">
+      <input type="number" name="size_sqft" class="form-control" placeholder="Property Size (sqft)" required>
+      <input type="number" name="bedrooms" class="form-control" placeholder="Bedrooms" required>
+
+      <select name="location" class="form-control" required>
+        <option value="">Select Location</option>
+        <option>Bangalore South</option>
+        <option>Kolkata Central</option>
+        <option>Mumbai West</option>
+        <option>Delhi West</option>
+        <option>Pune East</option>
+        <option>Hyderabad South</option>
+      </select>
+
+      <button class="btn-gold mt-3">Predict Price</button>
+    </form>
+
+    {% if prediction %}
+    <div class="result-box">
+      Estimated Market Price: ₹ {{ prediction }} Lakhs
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

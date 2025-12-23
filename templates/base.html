@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}Real Estate Price Tracker{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Global Dark Theme -->
+  <style>
+    :root{
+      --bg-main:#0b0f19;
+      --bg-nav:#070b15;
+      --bg-card:#12182b;
+      --accent:#4f8cff;
+      --text-main:#eaeaf0;
+      --text-muted:#a0a3bd;
+    }
+
+    body{
+      background:var(--bg-main);
+      color:var(--text-main);
+      font-family: "Segoe UI", system-ui, sans-serif;
+    }
+
+    /* NAVBAR */
+    .navbar{
+      background:var(--bg-nav);
+      box-shadow:0 8px 30px rgba(0,0,0,.5);
+    }
+
+    .navbar-brand{
+      font-weight:700;
+      letter-spacing:.5px;
+    }
+
+    .nav-link{
+      color:var(--text-muted) !important;
+      margin-left:14px;
+      transition:.2s;
+    }
+
+    .nav-link:hover{
+      color:white !important;
+    }
+
+    .btn-accent{
+      background:var(--accent);
+      color:white;
+      border-radius:30px;
+      padding:8px 22px;
+      font-weight:600;
+    }
+
+    .btn-accent:hover{
+      background:#3b73e0;
+      color:white;
+    }
+
+    /* FOOTER */
+    footer{
+  background:linear-gradient(
+    180deg,
+    #050814,
+    #090f25
+  );
+  margin-top:120px;
+  border-top:1px solid rgba(79,140,255,.35);
+}
+
+    .footer-title{
+      font-weight:700;
+      margin-bottom:14px;
+    }
+
+    .footer-link{
+      display:block;
+      color:var(--text-muted);
+      text-decoration:none;
+      margin-bottom:8px;
+    }
+
+    .footer-link:hover{
+      color:white;
+    }
+
+        .footer-bottom{
+    border-top:1px solid rgba(79,140,255,.25);
+    margin-top:40px;
+    padding-top:20px;
+    color:#aab0ff;
+    }
+
+    footer p,
+    footer a{
+    color:#cfd3ff !important;
+    }
+
+    .footer-title{
+    color:#ffffff;
+    }
+
+  </style>
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <i class="bi bi-buildings-fill me-2"></i>
+      RealEstate Tracker
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+
+        <li class="nav-item">
+          <a class="nav-link" href="/">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/predict">Price Prediction</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="/about">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/contact">Contact</a>
+        </li>
+
+
+        <li class="nav-item ms-lg-3">
+          {% if session.get('user_id') %}
+            <a href="/logout" class="btn btn-accent">Logout</a>
+          {% else %}
+            <a href="/login" class="btn btn-accent">Login</a>
+          {% endif %}
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE CONTENT -->
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container py-5">
+    <div class="row">
+
+      <div class="col-md-4 mb-4">
+        <h5 class="footer-title">Real Estate Price Tracker</h5>
+        <p class="text-muted">
+          A data-driven platform providing accurate property valuations,
+          market trends, and investment insights using AI and analytics.
+        </p>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <h6 class="footer-title">Platform</h6>
+        <a href="/" class="footer-link">Home</a>
+        <a href="/predict" class="footer-link">Price Prediction</a>
+        <a href="/about" class="footer-link">About</a>
+        <a href="/contact" class="footer-link">Contact</a>
+        
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <h6 class="footer-title">Contact</h6>
+        <p class="text-muted mb-1"><i class="bi bi-geo-alt-fill me-2"></i>India</p>
+        <p class="text-muted mb-1"><i class="bi bi-envelope-fill me-2"></i>support@realestatetracker.ai</p>
+        <p class="text-muted"><i class="bi bi-graph-up-arrow me-2"></i>Data Powered Insights</p>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      © 2025 Real Estate Price Tracker · All Rights Reserved
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
